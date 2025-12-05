@@ -1,0 +1,69 @@
+# translations/admin.fr.yaml
+
+form:
+  back: "Retour"
+  save: "Enregistrer"
+  save_and_new: "Enregistrer et nouveau"
+  cancel: "Annuler"
+  delete: "Supprimer"
+  submit: "Soumettre"
+  reset: "Réinitialiser"
+
+  section:
+    basic: "Informations de base"
+    translation: "Traductions"
+    advanced: "Paramètres avancés"
+    media: "Médias"
+    settings: "Configuration"
+
+  validation:
+    required: "Ce champ est obligatoire"
+    email: "Veuillez saisir une adresse email valide"
+    url: "Veuillez saisir une URL valide"
+    min_length: "Doit contenir au moins %count% caractères"
+    max_length: "Ne doit pas dépasser %count% caractères"
+    errors_found: "Veuillez corriger les erreurs dans le formulaire"
+
+  success:
+    created: "Élément créé avec succès"
+    updated: "Élément modifié avec succès"
+    deleted: "Élément supprimé avec succès"
+
+  confirmation:
+    delete: "Êtes-vous sûr de vouloir supprimer cet élément ?"
+    unsaved_changes: "Vous avez des modifications non enregistrées. Voulez-vous vraiment quitter ?"
+
+  field:
+    name: "Nom"
+    description: "Description"
+    title: "Titre"
+    content: "Contenu"
+    image: "Image"
+    file: "Fichier"
+    status: "Statut"
+    category: "Catégorie"
+    tags: "Tags"
+    published: "Publié"
+    featured: "En vedette"
+    order: "Ordre"
+
+  status:
+    draft: "Brouillon"
+    published: "Publié"
+    archived: "Archivé"
+    pending: "En attente"
+
+  action:
+    create: "Créer"
+    edit: "Modifier"
+    view: "Voir"
+    duplicate: "Dupliquer"
+    preview: "Aperçu"
+
+  message:
+    loading: "Chargement..."
+    saving: "Sauvegarde en cours..."
+    uploading: "Téléversement en cours..."
+    no_results: "Aucun résultat trouvé"
+    select_file: "Sélectionner un fichier"
+    drag_drop: "ou glisser-déposer ici"

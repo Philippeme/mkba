@@ -21,7 +21,7 @@ class ProjectController extends AbstractController
         ];
 
         // Récupération des projets avec filtres
-        $projects = $projectRepository->findPublishedProjectsWithFilters($filters);
+        $projects = $projectRepository->findAll();
         
         // Récupération des catégories uniques pour le filtre
         $categories = $projectRepository->findUniqueCategories();

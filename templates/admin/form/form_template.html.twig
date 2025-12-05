@@ -1,0 +1,812 @@
+<!-- templates/admin/form/form_template.html.twig -->
+{% extends 'admin/base.html.twig' %}
+
+{% form_theme form with ['@form/base_form_layout.html.twig'] %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* --- Form layout existant (conservé et enrichi) --- */
+        .mkba-form {
+            max-width: 100%;
+        }
+
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: var(--mk-primary, #6d5192);
+            font-weight: 600;
+            border-bottom: 2px solid rgba(109, 81, 146, 0.1);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- Inputs: plus accessible et "friendly" --- */
+        .form-label {
+            font-weight: 600;
+            color: var(--mk-dark, #1c273c);
+            margin-bottom: 0.5rem;
+        }
+
+        .required-indicator {
+            color: var(--mk-danger, #ef4444);
+            font-weight: bold;
+        }
+
+        .form-control, .form-select, textarea {
+            width: 100%;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.18s ease;
+            background: #fff;
+            color: var(--mk-dark, #1c273c);
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        .form-control::placeholder, textarea::placeholder {
+            color: #9aa3b2;
+            opacity: 1;
+        }
+
+        .form-control:focus, .form-select:focus, textarea:focus {
+            border-color: var(--mk-primary, #6d5192);
+            box-shadow: 0 6px 24px rgba(109,81,146,0.08);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        .form-control.is-invalid, .form-select.is-invalid, textarea.is-invalid {
+            border-color: var(--mk-danger, #ef4444);
+            box-shadow: 0 6px 20px rgba(239,68,68,0.06);
+        }
+
+        .form-control.is-valid, .form-select.is-valid, textarea.is-valid {
+            border-color: #16a34a;
+            box-shadow: 0 6px 20px rgba(22,163,74,0.06);
+        }
+
+        .form-text-help {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+
+        .invalid-feedback.d-block {
+            margin-top: 0.5rem;
+            color: var(--mk-danger, #ef4444);
+        }
+
+        /* --- Grouped input controls (number stepper) --- */
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-stepper {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #e5e7eb;
+        }
+
+        .input-stepper button {
+            background: transparent;
+            border: none;
+            padding: 0.45rem 0.7rem;
+            cursor: pointer;
+            color: var(--mk-primary, #6d5192);
+            font-weight: 700;
+        }
+
+        .input-stepper input[type="number"] {
+            border: none;
+            padding: 0.5rem 0.75rem;
+            width: 6rem;
+            text-align: center;
+            font-size: 0.95rem;
+            outline: none;
+            background: transparent;
+        }
+
+        /* --- Toggle switch --- */
+        .mk-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .mk-switch .switch-track {
+            width: 44px;
+            height: 26px;
+            background: #e6e8eb;
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.18s ease;
+        }
+
+        .mk-switch .switch-knob {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.18s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .mk-switch input[type="checkbox"]:checked + .switch-track {
+            background: linear-gradient(90deg, #f18221 0%, #0071BC 100%);
+        }
+
+        .mk-switch input[type="checkbox"]:checked + .switch-track .switch-knob {
+            transform: translateX(18px);
+        }
+
+        /* --- Tag input --- */
+        .tag-input {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            min-height: 48px;
+        }
+
+        .tag-input .tag {
+            background: #f1f5f9;
+            color: #1f2937;
+            padding: 0.25rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .tag-input .tag .remove {
+            cursor: pointer;
+            font-weight: 700;
+            margin-left: 0.35rem;
+            color: #6b7280;
+        }
+
+        .tag-input input {
+            border: none;
+            outline: none;
+            min-width: 120px;
+            padding: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- Range --- */
+        .range-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .range-value {
+            min-width: 48px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--mk-primary, #6d5192);
+        }
+
+        /* --- File upload (léger polish) --- */
+        .file-preview {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            background: #fafbfc;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .file-preview.has-file {
+            border-style: solid;
+            border-color: var(--mk-primary);
+            background: rgba(109, 81, 146, 0.03);
+        }
+
+        .file-remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--mk-danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* --- Select searchable (simple) --- */
+        .select-search-wrapper {
+            position: relative;
+        }
+
+        .select-search-wrapper input.select-filter {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            right: 0;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.4rem 0.6rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-section {
+                padding: 1.5rem;
+                margin: 0 -1rem 1.5rem -1rem;
+                border-radius: 0;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="form-header mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2">
+                        <i class="bi {{ form_icon|default('bi-pencil') }} me-2"></i>
+                        {{ form_title|default('Formulaire') }}
+                    </h1>
+                    {% if form_description is defined %}
+                    {% endif %}
+                    <p class="text-muted mb-0">{{ form_description }}</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    {% if back_url is defined %}
+                        <a href="{{ back_url }}" class="btn btn-outline-secondary">
+                            <i class="bi-arrow-left me-2"></i>
+                            {{ back_label|default('Retour') }}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {{ form_start(form, {
+            'attr': {
+                'class': 'mkba-form',
+                'data-form-type': form_type|default('default'),
+                'enctype': has_file_upload|default(false) ? 'multipart/form-data' : ''
+            }
+        }) }}
+
+        {% if form_sections is defined and form_sections is not empty %}
+            {% for section in form_sections %}
+                <div class="form-section">
+                    {% if section.title is defined %}
+                        <h3 class="section-title">
+                            <i class="bi {{ section.icon|default('bi-gear') }} me-2"></i>
+                            {{ section.title }}
+                        </h3>
+                    {% endif %}
+
+                    <div class="row">
+                        {% for field in section.fields %}
+                            <div class="{{ field.class|default('col-md-6') }}">
+                                {% if field.template is defined %}
+                                    {% include field.template with field.params|default({}) %}
+                                {% else %}
+                                    {{ form_row(attribute(form, field.name), {
+                                        'row_attr': field.row_attr|default({}),
+                                        'label': field.label|default(null),
+                                        'help': field.help|default(null),
+                                        'attr': field.attr|default({})
+                                    }) }}
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    {% if section.custom_content is defined %}
+                        {{ section.custom_content|raw }}
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="form-section">
+                {{ form_widget(form) }}
+            </div>
+        {% endif %}
+
+        {# SECTION UPLOAD PARAMÈTRES (optionnelle) #}
+        {% if upload_params is defined and upload_params is not empty %}
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="bi-cloud-upload text-primary me-2"></i>
+                    Paramètres d'Upload
+                </h3>
+
+                <div class="upload-params-grid">
+                    {% for param in upload_params %}
+                        <div class="upload-param-item">
+                            <i class="bi {{ param.icon|default('bi-info-circle') }} text-muted"></i>
+                            <div class="upload-param-label small">{{ param.label }}</div>
+                            <div class="upload-param-value">{{ param.value }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                {% if upload_help is defined %}
+                    <div class="alert alert-info mt-3">
+                        <i class="bi-info-circle me-2"></i>
+                        {{ upload_help }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {# SECTION ACTIONS #}
+        <div class="form-section">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <button type="submit" class="btn btn-primary me-3">
+                        <i class="bi-check-circle me-2"></i>
+                        {{ submit_label|default('Enregistrer') }}
+                    </button>
+
+                    {% if allow_draft|default(false) %}
+                        <button type="button" class="btn btn-outline-secondary me-2" id="saveDraft">
+                            <i class="bi-save me-2"></i>
+                            Enregistrer comme brouillon
+                        </button>
+                    {% endif %}
+
+                    {% if back_url is defined %}
+                        <a href="{{ back_url }}" class="btn btn-outline-danger">
+                            <i class="bi-x-circle me-2"></i>
+                            Annuler
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="col-md-4 text-end">
+                    <small class="text-muted">
+                        <i class="bi-info-circle me-1"></i>
+                        Les champs marqués d'un <span class="required-indicator">*</span> sont obligatoires
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.mkba-form');
+
+            if (form) {
+                // Initialisation de l'upload de fichiers
+                initFileUploads();
+
+                // Validation du formulaire
+                initFormValidation();
+
+                // Suivi des modifications
+                initChangeTracking();
+
+                // Composants supplémentaires
+                initExtraInputs();
+            }
+
+            /* -------------- Upload (existant) -------------- */
+            function initFileUploads() {
+                const fileInputs = form.querySelectorAll('input[type="file"]');
+
+                fileInputs.forEach(input => {
+                    const wrapper = input.closest('.file-upload-wrapper') || createFilePreviewWrapper(input);
+
+                    input.addEventListener('change', function(e) {
+                        const file = e.target.files[0];
+                        if (file) {
+                            updateFilePreview(input, file, wrapper);
+                        } else {
+                            resetFilePreview(wrapper);
+                        }
+                    });
+
+                    // click preview to open file dialog
+                    const preview = wrapper.querySelector('.file-preview');
+                    if (preview) {
+                        preview.addEventListener('click', () => input.click());
+                    }
+                });
+            }
+
+            function createFilePreviewWrapper(input) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'file-upload-wrapper mt-2';
+                input.parentNode.insertBefore(wrapper, input.nextSibling);
+
+                const preview = document.createElement('div');
+                preview.className = 'file-preview';
+                preview.innerHTML = `
+                    <div class="file-preview-placeholder">
+                        <i class="bi-cloud-upload text-muted" style="font-size: 2rem;"></i>
+                        <p class="text-muted mt-2 mb-1">Aucun fichier sélectionné</p>
+                        <small class="text-muted">Cliquez pour parcourir ou glissez-déposez</small>
+                    </div>
+                    <div class="file-preview-content"></div>
+                    <button type="button" class="file-remove-btn hidden" onclick="removeFile(this)">
+                        <i class="bi-x"></i>
+                    </button>
+                `;
+                wrapper.appendChild(preview);
+
+                return wrapper;
+            }
+
+            function updateFilePreview(input, file, wrapper) {
+                const preview = wrapper.querySelector('.file-preview');
+                const content = wrapper.querySelector('.file-preview-content');
+                const removeBtn = wrapper.querySelector('.file-remove-btn');
+                const placeholder = wrapper.querySelector('.file-preview-placeholder');
+
+                const fileSize = formatFileSize(file.size);
+                const fileType = file.type || 'Type inconnu';
+
+                if (file.type && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        content.innerHTML = `
+                            <img src="${e.target.result}" class="img-fluid rounded mb-2" style="max-height: 150px;" alt="Prévisualisation">
+                            <div class="file-info">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>${file.name}</strong>
+                                        <div class="text-muted small">${fileSize} • ${fileType}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        showFilePreview(preview, placeholder, removeBtn);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    const iconClass = getFileIcon(file.type || '');
+                    content.innerHTML = `
+                        <div class="file-info">
+                            <div class="d-flex align-items-center">
+                                <i class="${iconClass} text-primary me-3" style="font-size: 2rem;"></i>
+                                <div>
+                                    <strong>${file.name}</strong>
+                                    <div class="text-muted small">${fileSize} • ${fileType}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    showFilePreview(preview, placeholder, removeBtn);
+                }
+            }
+
+            function showFilePreview(preview, placeholder, removeBtn) {
+                preview.classList.add('has-file');
+                if (placeholder) placeholder.style.display = 'none';
+                if (removeBtn) removeBtn.classList.remove('hidden');
+            }
+
+            function resetFilePreview(wrapper) {
+                const preview = wrapper.querySelector('.file-preview');
+                const content = wrapper.querySelector('.file-preview-content');
+                const removeBtn = wrapper.querySelector('.file-remove-btn');
+                const placeholder = wrapper.querySelector('.file-preview-placeholder');
+
+                if (preview) preview.classList.remove('has-file');
+                if (content) content.innerHTML = '';
+                if (placeholder) placeholder.style.display = 'flex';
+                if (removeBtn) removeBtn.classList.add('hidden');
+            }
+
+            function removeFile(button) {
+                const wrapper = button.closest('.file-upload-wrapper');
+                // cherche l'input file dans le wrapper ou avant
+                let input = wrapper.querySelector('input[type="file"]');
+                if (!input) {
+                    input = wrapper.previousElementSibling;
+                }
+                if (input && input.type === 'file') {
+                    input.value = '';
+                    resetFilePreview(wrapper);
+                }
+            }
+
+            function getFileIcon(mimeType) {
+                if (mimeType === 'application/pdf') return 'bi-file-earmark-pdf';
+                if (mimeType.includes('word') || mimeType.includes('document')) return 'bi-file-earmark-word';
+                if (mimeType.includes('excel') || mimeType.includes('spreadsheet')) return 'bi-file-earmark-excel';
+                if (mimeType.includes('powerpoint') || mimeType.includes('presentation')) return 'bi-file-earmark-ppt';
+                if (mimeType.includes('zip') || mimeType.includes('rar')) return 'bi-file-earmark-zip';
+                if (mimeType.includes('image')) return 'bi-file-earmark-image';
+                return 'bi-file-earmark';
+            }
+
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            /* -------------- Validation (existant) -------------- */
+            function initFormValidation() {
+                form.addEventListener('submit', function(e) {
+                    if (!validateForm()) {
+                        e.preventDefault();
+                        showFormErrors();
+                    }
+                });
+            }
+
+            function validateForm() {
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
+
+                requiredFields.forEach(field => {
+                    // ignore hidden fields
+                    if (field.offsetParent === null) return;
+                    const value = (field.type === 'checkbox' || field.type === 'radio') ? field.checked : (field.value || '').toString();
+                    if (!value.trim()) {
+                        markFieldInvalid(field, 'Ce champ est obligatoire');
+                        isValid = false;
+                    } else {
+                        markFieldValid(field);
+                    }
+                });
+
+                return isValid;
+            }
+
+            function markFieldInvalid(field, message) {
+                field.classList.add('is-invalid');
+                field.classList.remove('is-valid');
+
+                let errorDiv = field.parentNode.querySelector('.invalid-feedback');
+                if (!errorDiv) {
+                    errorDiv = document.createElement('div');
+                    errorDiv.className = 'invalid-feedback d-block';
+                    field.parentNode.appendChild(errorDiv);
+                }
+                errorDiv.textContent = message;
+            }
+
+            function markFieldValid(field) {
+                field.classList.remove('is-invalid');
+                field.classList.add('is-valid');
+
+                const errorDiv = field.parentNode.querySelector('.invalid-feedback');
+                if (errorDiv) {
+                    errorDiv.remove();
+                }
+            }
+
+            function showFormErrors() {
+                const firstError = form.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+            }
+
+            /* -------------- Change tracking (existant) -------------- */
+            function initChangeTracking() {
+                let formHasChanges = false;
+                const inputs = form.querySelectorAll('input, textarea, select');
+
+                inputs.forEach(input => {
+                    input.addEventListener('change', () => {
+                        formHasChanges = true;
+                    });
+
+                    if (input.type === 'text' || input.type === 'email' || input.tagName.toLowerCase() === 'textarea') {
+                        input.addEventListener('input', () => {
+                            formHasChanges = true;
+                        });
+                    }
+                });
+
+                window.addEventListener('beforeunload', (e) => {
+                    if (formHasChanges) {
+                        e.preventDefault();
+                        e.returnValue = '';
+                    }
+                });
+
+                form.addEventListener('submit', () => {
+                    formHasChanges = false;
+                });
+            }
+
+            /* -------------- Extra inputs init (nouveautés) -------------- */
+            function initExtraInputs() {
+                initTagInputs();
+                initNumberSteppers();
+                initSwitches();
+                initRangeDisplays();
+                initSelectSearchables();
+                // color inputs and date/time rely on native controls
+            }
+
+            function initTagInputs() {
+                const wrappers = form.querySelectorAll('.tag-input[data-target-input]');
+                wrappers.forEach(wrapper => {
+                    const targetName = wrapper.dataset.targetInput;
+                    const hiddenInput = form.querySelector(`[name="${targetName}"]`);
+                    if (!hiddenInput) return;
+
+                    // create an editable input
+                    let input = wrapper.querySelector('input[data-role="tag-entry"]');
+                    if (!input) {
+                        input = document.createElement('input');
+                        input.setAttribute('data-role', 'tag-entry');
+                        input.setAttribute('placeholder', 'Ajouter un tag et appuyer sur Entrée');
+                        wrapper.appendChild(input);
+                    }
+
+                    // load existing tags from hidden input (comma separated)
+                    const existing = (hiddenInput.value || '').split(',').map(s => s.trim()).filter(Boolean);
+                    existing.forEach(t => addTag(wrapper, t, hiddenInput));
+
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ',') {
+                            e.preventDefault();
+                            const val = input.value.trim().replace(/,+$/, '');
+                            if (val) {
+                                addTag(wrapper, val, hiddenInput);
+                                input.value = '';
+                            }
+                        } else if (e.key === 'Backspace' && input.value === '') {
+                            // remove last tag
+                            const last = wrapper.querySelectorAll('.tag');
+                            if (last.length) {
+                                const lastTag = last[last.length -1];
+                                const tagText = lastTag.dataset.value;
+                                removeTagElement(lastTag, hiddenInput);
+                            }
+                        }
+                    });
+
+                    wrapper.addEventListener('click', () => input.focus());
+                });
+
+                function addTag(wrapper, value, hiddenInput) {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag';
+                    tag.dataset.value = value;
+                    tag.innerHTML = `<span class="text-truncate">${escapeHtml(value)}</span><span class="remove">&times;</span>`;
+                    const removeBtn = tag.querySelector('.remove');
+                    removeBtn.addEventListener('click', () => removeTagElement(tag, hiddenInput));
+                    wrapper.insertBefore(tag, wrapper.querySelector('input[data-role="tag-entry"]'));
+                    updateHidden();
+                }
+
+                function removeTagElement(tagEl, hiddenInput) {
+                    tagEl.remove();
+                    updateHidden();
+                }
+
+                function updateHidden() {
+                    const all = [];
+                    wrappers.forEach(w => {
+                        const target = w.dataset.targetInput;
+                        const hidden = form.querySelector(`[name="${target}"]`);
+                        if (!hidden) return;
+                        const tags = Array.from(w.querySelectorAll('.tag')).map(t => t.dataset.value);
+                        hidden.value = tags.join(',');
+                    });
+                }
+
+                function escapeHtml(str) {
+                    return str.replace(/[&<>"']/g, function(m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]; });
+                }
+            }
+
+            function initNumberSteppers() {
+                const steppers = form.querySelectorAll('.input-stepper');
+                steppers.forEach(stepper => {
+                    const input = stepper.querySelector('input[type="number"]');
+                    const minus = stepper.querySelector('.step-minus');
+                    const plus = stepper.querySelector('.step-plus');
+
+                    if (!input) return;
+                    const step = parseFloat(input.step || 1);
+                    minus && minus.addEventListener('click', () => {
+                        const val = parseFloat(input.value || 0) - step;
+                        input.value = val;
+                        input.dispatchEvent(new Event('change'));
+                    });
+                    plus && plus.addEventListener('click', () => {
+                        const val = parseFloat(input.value || 0) + step;
+                        input.value = val;
+                        input.dispatchEvent(new Event('change'));
+                    });
+                });
+            }
+
+            function initSwitches() {
+                const wrappers = form.querySelectorAll('.mk-switch');
+                wrappers.forEach(w => {
+                    const checkbox = w.querySelector('input[type="checkbox"]');
+                    w.addEventListener('click', (e) => {
+                        if (e.target.tagName.toLowerCase() === 'a') return;
+                        if (checkbox) {
+                            checkbox.checked = !checkbox.checked;
+                            checkbox.dispatchEvent(new Event('change'));
+                        }
+                    });
+                });
+            }
+
+            function initRangeDisplays() {
+                const ranges = form.querySelectorAll('.range-wrapper input[type="range"]');
+                ranges.forEach(r => {
+                    const display = r.closest('.range-wrapper').querySelector('.range-value');
+                    if (display) display.textContent = r.value;
+                    r.addEventListener('input', () => {
+                        const disp = r.closest('.range-wrapper').querySelector('.range-value');
+                        if (disp) disp.textContent = r.value;
+                    });
+                });
+            }
+
+            function initSelectSearchables() {
+                const wrappers = form.querySelectorAll('.select-search-wrapper');
+                wrappers.forEach(w => {
+                    const select = w.querySelector('select');
+                    if (!select) return;
+                    let input = w.querySelector('.select-filter');
+                    if (!input) {
+                        input = document.createElement('input');
+                        input.className = 'select-filter';
+                        input.placeholder = 'Rechercher...';
+                        w.insertBefore(input, select);
+                    }
+                    input.addEventListener('input', () => {
+                        const q = input.value.toLowerCase();
+                        Array.from(select.options).forEach(opt => {
+                            const txt = (opt.text || '').toLowerCase();
+                            opt.hidden = q !== '' && !txt.includes(q);
+                        });
+                    });
+                });
+            }
+
+            // Exposer la fonction globale pour le template file remove
+            window.removeFile = removeFile;
+        });
+    </script>
+{% endblock %}

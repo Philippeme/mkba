@@ -8,7 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <!-- Quill.js CSS -->
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
-    
+
     <style>
         :root {
             --mk-primary: #6d5192;
@@ -33,7 +33,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .document-form-header::before {
             content: '';
             position: absolute;
@@ -44,7 +44,7 @@
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="50" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
             opacity: 0.3;
         }
-        
+
         .form-section {
             background: white;
             padding: 30px;
@@ -54,12 +54,12 @@
             border: 1px solid rgba(0,0,0,0.05);
             transition: all 0.3s ease;
         }
-        
+
         .form-section:hover {
             box-shadow: 0 8px 30px rgba(0,0,0,0.12);
             transform: translateY(-2px);
         }
-        
+
         .section-title {
             color: var(--mk-primary);
             font-weight: 600;
@@ -67,13 +67,13 @@
             padding-bottom: 10px;
             margin-bottom: 25px;
         }
-        
+
         .form-label {
             font-weight: 600;
             color: var(--mk-dark);
             margin-bottom: 8px;
         }
-        
+
         .form-control, .form-select {
             border: 2px solid #e5e7eb;
             border-radius: 8px;
@@ -81,31 +81,31 @@
             transition: all 0.3s ease;
             font-size: 14px;
         }
-        
+
         .form-control:focus, .form-select:focus {
             border-color: var(--mk-primary);
             box-shadow: 0 0 0 0.2rem rgba(109, 81, 146, 0.15);
             outline: none;
         }
-        
+
         .form-control:hover, .form-select:hover {
             border-color: var(--mk-secondary);
         }
-        
+
         .form-check-input {
             border: 2px solid #e5e7eb;
             margin-top: 0.25em;
         }
-        
+
         .form-check-input:checked {
             background-color: var(--mk-primary);
             border-color: var(--mk-primary);
         }
-        
+
         .form-check-input:focus {
             box-shadow: 0 0 0 0.2rem rgba(109, 81, 146, 0.15);
         }
-        
+
         .btn-add-item {
             background: var(--mk-success);
             color: white;
@@ -116,13 +116,13 @@
             font-weight: 500;
             transition: all 0.3s ease;
         }
-        
+
         .btn-add-item:hover {
             background: #059669;
             transform: translateY(-1px);
             color: white;
         }
-        
+
         .btn-remove-item {
             background: var(--mk-danger);
             color: white;
@@ -132,12 +132,12 @@
             font-size: 12px;
             transition: all 0.3s ease;
         }
-        
+
         .btn-remove-item:hover {
             background: #dc2626;
             color: white;
         }
-        
+
         /* ========== AMÉLIORATION DES FICHIERS ========== */
         .file-preview {
             border: 2px dashed #e0e0e0;
@@ -155,24 +155,24 @@
             justify-content: center;
             align-items: center;
         }
-        
+
         .file-preview:hover {
             border-color: var(--mk-primary);
             background-color: rgba(109, 81, 146, 0.02);
         }
-        
+
         .file-preview.dragover {
             border-color: var(--mk-primary);
             background-color: rgba(109, 81, 146, 0.05);
             transform: scale(1.02);
         }
-        
+
         .file-preview.has-file {
             border-style: solid;
             border-color: var(--mk-primary);
             background: rgba(109, 81, 146, 0.05);
         }
-        
+
         .file-preview-placeholder {
             display: flex;
             flex-direction: column;
@@ -180,21 +180,21 @@
             justify-content: center;
             transition: all 0.3s ease;
         }
-        
+
         .file-preview.has-file .file-preview-placeholder {
             display: none;
         }
-        
+
         .file-preview-content {
             display: none;
             width: 100%;
             position: relative;
         }
-        
+
         .file-preview.has-file .file-preview-content {
             display: block;
         }
-        
+
         .file-info {
             background: #f8f9fa;
             border-radius: 6px;
@@ -202,14 +202,14 @@
             margin-top: 15px;
             border: 1px solid #e9ecef;
         }
-        
+
         .preview-image {
             max-width: 200px;
             max-height: 150px;
             border-radius: 6px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
-        
+
         .color-preview {
             width: 40px;
             height: 40px;
@@ -219,7 +219,7 @@
             margin-left: 10px;
             vertical-align: middle;
         }
-        
+
         .range-output {
             display: inline-block;
             margin-left: 10px;
@@ -227,7 +227,7 @@
             color: var(--mk-primary);
             min-width: 50px;
         }
-        
+
         .collection-item {
             background: #f8f9fa;
             border: 1px solid #e9ecef;
@@ -236,13 +236,13 @@
             margin-bottom: 15px;
             position: relative;
         }
-        
+
         .collection-item .btn-remove-item {
             position: absolute;
             top: 10px;
             right: 10px;
         }
-        
+
         .tags-input {
             display: flex;
             flex-wrap: wrap;
@@ -253,7 +253,7 @@
             min-height: 45px;
             cursor: text;
         }
-        
+
         .tag-item {
             background: var(--mk-primary);
             color: white;
@@ -264,19 +264,19 @@
             align-items: center;
             gap: 6px;
         }
-        
+
         .tag-remove {
             cursor: pointer;
             font-weight: bold;
         }
-        
+
         .tag-input {
             border: none;
             outline: none;
             flex: 1;
             min-width: 100px;
         }
-        
+
         .btn-submit {
             background: var(--mk-gradient-primary);
             border: none;
@@ -287,54 +287,54 @@
             font-size: 16px;
             transition: all 0.3s ease;
         }
-        
+
         .btn-submit:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(109, 81, 146, 0.3);
             color: white;
         }
-        
+
         .form-group-inline {
             display: flex;
             align-items: center;
             gap: 15px;
         }
-        
+
         .form-group-inline .form-control {
             flex: 1;
         }
-        
+
         .help-text {
             font-size: 13px;
             color: #6c757d;
             margin-top: 5px;
         }
-        
+
         .required-indicator {
             color: var(--mk-danger);
             font-weight: bold;
         }
-        
+
         .input-group-text {
             background: #f8f9fa;
             border: 2px solid #e5e7eb;
             border-right: none;
         }
-        
+
         .input-group .form-control {
             border-left: none;
         }
-        
+
         .input-group:focus-within .input-group-text {
             border-color: var(--mk-primary);
         }
-        
+
         .radio-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 15px;
         }
-        
+
         .radio-card {
             border: 2px solid #e5e7eb;
             border-radius: 8px;
@@ -343,27 +343,27 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
-        
+
         .radio-card:hover {
             border-color: var(--mk-primary);
             background: rgba(109, 81, 146, 0.02);
         }
-        
+
         .radio-card input[type="radio"]:checked + .radio-card-content {
             color: var(--mk-primary);
         }
-        
+
         .radio-card input[type="radio"]:checked ~ .radio-card {
             border-color: var(--mk-primary);
             background: rgba(109, 81, 146, 0.05);
         }
-        
+
         .checkbox-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 15px;
         }
-        
+
         .checkbox-item {
             display: flex;
             align-items: center;
@@ -372,17 +372,17 @@
             border-radius: 6px;
             transition: all 0.3s ease;
         }
-        
+
         .checkbox-item:hover {
             background: #f8f9fa;
         }
-        
+
         .error-message {
             color: var(--mk-danger);
             font-size: 13px;
             margin-top: 5px;
         }
-        
+
         .success-message {
             color: var(--mk-success);
             font-size: 13px;
@@ -722,16 +722,16 @@
                 padding: 20px;
                 margin: 0 -10px 20px -10px;
             }
-            
+
             .document-form-header {
                 margin: -2rem -10px 2rem -10px;
                 padding: 1.5rem 0;
             }
-            
+
             .radio-cards {
                 grid-template-columns: 1fr;
             }
-            
+
             .checkbox-grid {
                 grid-template-columns: 1fr;
             }
@@ -805,21 +805,21 @@
 
 <div class="container-fluid">
     <form method="post" enctype="multipart/form-data" novalidate id="mkbaCompleteForm">
-        
+
         <!-- SECTION 1: Champs texte de base -->
         <div class="form-section">
             <h3 class="section-title">
                 <i class="bi-fonts text-primary me-2"></i>
                 Champs Texte & Contenu
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label class="form-label">
                             Titre <span class="required-indicator">*</span>
                         </label>
-                        <input type="text" class="form-control" name="titre" required 
+                        <input type="text" class="form-control" name="titre" required
                                placeholder="Saisissez le titre du document">
                         <div class="help-text">Titre principal du document (max. 255 caractères)</div>
                     </div>
@@ -827,12 +827,12 @@
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label class="form-label">Sous-titre</label>
-                        <input type="text" class="form-control" name="sous_titre" 
+                        <input type="text" class="form-control" name="sous_titre"
                                placeholder="Sous-titre optionnel">
                     </div>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -841,7 +841,7 @@
                             <span class="input-group-text">
                                 <i class="bi-envelope"></i>
                             </span>
-                            <input type="email" class="form-control" name="email" 
+                            <input type="email" class="form-control" name="email"
                                    placeholder="contact@mkba.com">
                         </div>
                     </div>
@@ -853,13 +853,13 @@
                             <span class="input-group-text">
                                 <i class="bi-telephone"></i>
                             </span>
-                            <input type="tel" class="form-control" name="telephone" 
+                            <input type="tel" class="form-control" name="telephone"
                                    placeholder="+33 1 23 45 67 89">
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -868,7 +868,7 @@
                             <span class="input-group-text">
                                 <i class="bi-globe"></i>
                             </span>
-                            <input type="url" class="form-control" name="site_web" 
+                            <input type="url" class="form-control" name="site_web"
                                    placeholder="https://www.mkba.com">
                         </div>
                     </div>
@@ -880,13 +880,13 @@
                             <span class="input-group-text">
                                 <i class="bi-search"></i>
                             </span>
-                            <input type="search" class="form-control" name="recherche" 
+                            <input type="search" class="form-control" name="recherche"
                                    placeholder="Rechercher dans tous les champs...">
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="mb-3">
                 <label class="form-label">
                     Description complète <span class="required-indicator">*</span>
@@ -895,14 +895,14 @@
                           placeholder="Décrivez le contenu et l'objectif du document..."></textarea>
                 <div class="help-text">Description détaillée visible par les utilisateurs</div>
             </div>
-            
+
             <div class="mb-3">
                 <label class="form-label">Notes internes</label>
                 <textarea class="form-control" name="notes_internes" rows="3"
                           placeholder="Notes visibles uniquement par les administrateurs..."></textarea>
                 <div class="help-text">Notes privées pour l'équipe d'administration</div>
             </div>
-            
+
             <div class="mb-3">
                 <label class="form-label">Mots-clés (Tags)</label>
                 <div class="tags-input" id="tagsInput">
@@ -919,7 +919,7 @@
                 <i class="bi-file-richtext text-primary me-2"></i>
                 Éditeur de Contenu Riche (WYSIWYG)
             </h3>
-            
+
             <div class="mb-3">
                 <label class="form-label">
                     Contenu Principal <span class="required-indicator">*</span>
@@ -977,7 +977,7 @@
                 <i class="bi-search text-primary me-2"></i>
                 Sélections Avancées avec Recherche
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -1140,7 +1140,7 @@
                 <i class="bi-calculator text-primary me-2"></i>
                 Champs Numériques & Mesures
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-3">
                     <div class="mb-3">
@@ -1160,7 +1160,7 @@
                     <div class="mb-3">
                         <label class="form-label">Prix (€)</label>
                         <div class="input-group">
-                            <input type="number" class="form-control" name="prix" step="0.01" min="0" 
+                            <input type="number" class="form-control" name="prix" step="0.01" min="0"
                                    placeholder="0.00">
                             <span class="input-group-text">€</span>
                         </div>
@@ -1170,19 +1170,19 @@
                     <div class="mb-3">
                         <label class="form-label">Pourcentage</label>
                         <div class="input-group">
-                            <input type="number" class="form-control" name="pourcentage" step="0.1" 
+                            <input type="number" class="form-control" name="pourcentage" step="0.1"
                                    min="0" max="100" placeholder="0.0">
                             <span class="input-group-text">%</span>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label class="form-label">Priorité</label>
-                        <input type="range" class="form-range" name="priorite" min="1" max="10" value="5" 
+                        <input type="range" class="form-range" name="priorite" min="1" max="10" value="5"
                                oninput="document.getElementById('prioriteOutput').textContent = this.value">
                         <div class="d-flex justify-content-between">
                             <small>Faible (1)</small>
@@ -1210,7 +1210,7 @@
                 <i class="bi-calendar-event text-primary me-2"></i>
                 Dates & Planification
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-4">
                     <div class="mb-3">
@@ -1233,7 +1233,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -1258,7 +1258,7 @@
                 <i class="bi-list-check text-primary me-2"></i>
                 Sélections & Choix Multiples
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -1289,7 +1289,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="mb-4">
                 <label class="form-label">Type de document</label>
                 <div class="radio-cards">
@@ -1319,7 +1319,7 @@
                     </label>
                 </div>
             </div>
-            
+
             <div class="mb-3">
                 <label class="form-label">Langues disponibles</label>
                 <div class="checkbox-grid">
@@ -1341,7 +1341,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -1374,7 +1374,7 @@
                 <i class="bi-cloud-upload text-primary me-2"></i>
                 Gestion des Fichiers
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -1388,7 +1388,7 @@
                                 <small class="text-muted">PDF, Office, Images (max. 10MB)</small>
                             </div>
                             <div class="file-preview-content" id="contentPrincipal"></div>
-                            <button type="button" class="file-remove-btn hidden" id="removePrincipalBtn" 
+                            <button type="button" class="file-remove-btn hidden" id="removePrincipalBtn"
                                     onclick="event.stopPropagation(); removeMainFile()" title="Supprimer le fichier">
                                 <i class="bi-x-lg"></i>
                             </button>
@@ -1408,7 +1408,7 @@
                                 <small class="text-muted">JPG, PNG, WebP (max. 5MB)</small>
                             </div>
                             <div class="file-preview-content" id="contentImage"></div>
-                            <button type="button" class="file-remove-btn hidden" id="removeImageBtn" 
+                            <button type="button" class="file-remove-btn hidden" id="removeImageBtn"
                                     onclick="event.stopPropagation(); removeCoverImage()" title="Supprimer l'image">
                                 <i class="bi-x-lg"></i>
                             </button>
@@ -1416,13 +1416,13 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="mb-3">
                 <label class="form-label">Fichiers annexes</label>
                 <input type="file" class="form-control" name="fichiers_annexes[]" multiple id="fichiersAnnexes"
                        accept=".pdf,.doc,.docx,.xls,.xlsx,.zip,.rar">
                 <div class="help-text mb-2">Plusieurs fichiers peuvent être sélectionnés (Ctrl+clic)</div>
-                
+
                 <div class="files-list" id="annexesList">
                     <!-- Les fichiers annexes seront affichés ici -->
                 </div>
@@ -1435,7 +1435,7 @@
                 <i class="bi-collection text-primary me-2"></i>
                 Collections Dynamiques
             </h3>
-            
+
             <div class="mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <label class="form-label mb-0">Contacts associés</label>
@@ -1465,7 +1465,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <label class="form-label mb-0">Liens utiles</label>
@@ -1499,7 +1499,7 @@
                 <i class="bi-gear text-primary me-2"></i>
                 Paramètres & Options
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="mb-3">
@@ -1511,7 +1511,7 @@
                         </div>
                         <div class="help-text">Un document inactif n'est pas visible publiquement</div>
                     </div>
-                    
+
                     <div class="mb-3">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" name="commentaires_autorises" id="commentairesAutorises">
@@ -1520,7 +1520,7 @@
                             </label>
                         </div>
                     </div>
-                    
+
                     <div class="mb-3">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" name="telechargement_autorise" id="telechargementAutorise" checked>
@@ -1539,7 +1539,7 @@
                             </label>
                         </div>
                     </div>
-                    
+
                     <div class="mb-3">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" name="featured" id="featured">
@@ -1548,7 +1548,7 @@
                             </label>
                         </div>
                     </div>
-                    
+
                     <div class="mb-3">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" name="notifications_actives" id="notificationsActives">
@@ -1567,7 +1567,7 @@
                 <i class="bi-shield-lock text-primary me-2"></i>
                 Informations Système
             </h3>
-            
+
             <div class="row">
                 <div class="col-md-4">
                     <div class="mb-3">
@@ -1583,25 +1583,25 @@
                 <div class="col-md-4">
                     <div class="mb-3">
                         <label class="form-label">UUID (généré automatiquement)</label>
-                        <input type="text" class="form-control" name="uuid" readonly 
-                               value="mkba_{{ 'now'|date('YmdHis') }}_{{ random(10000, 99999) }}" 
+                        <input type="text" class="form-control" name="uuid" readonly
+                               value="mkba_{{ 'now'|date('YmdHis') }}_{{ random(10000, 99999) }}"
                                style="background: #f8f9fa;">
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="mb-3">
                         <label class="form-label">Version du document</label>
-                        <input type="text" class="form-control" name="version" value="1.0" readonly 
+                        <input type="text" class="form-control" name="version" value="1.0" readonly
                                style="background: #f8f9fa;">
                     </div>
                 </div>
             </div>
-            
+
             <!-- Champs cachés pour les métadonnées -->
             <input type="hidden" name="created_by" value="{{ app.user ? app.user.id : 1 }}">
             <input type="hidden" name="ip_creation" value="127.0.0.1">
             <input type="hidden" name="user_agent" value="MK BA Admin">
-            
+
             <div class="alert alert-info">
                 <i class="bi-info-circle me-2"></i>
                 <strong>Information:</strong> Les champs système sont gérés automatiquement par l'application.
@@ -1633,7 +1633,7 @@
                 </div>
             </div>
         </div>
-        
+
     </form>
 </div>
 {% endblock %}
@@ -1646,7 +1646,7 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <!-- Quill.js -->
     <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
-    
+
     <script>
         // Variables globales
         let contactIndex = 1;
@@ -1730,7 +1730,7 @@
             $('#auteurPrincipal').on('change', function() {
                 const selectedValue = $(this).val();
                 const selectedText = $(this).find('option:selected').text();
-                
+
                 if (selectedValue) {
                     console.log('Auteur sélectionné:', selectedValue, selectedText);
                     formHasChanges = true;
@@ -1804,18 +1804,18 @@
                 [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
                 [{ 'font': [] }],
                 [{ 'size': ['small', false, 'large', 'huge'] }],
-                
+
                 ['bold', 'italic', 'underline', 'strike'],
                 [{ 'color': [] }, { 'background': [] }],
                 [{ 'script': 'sub'}, { 'script': 'super' }],
-                
+
                 [{ 'list': 'ordered'}, { 'list': 'bullet' }],
                 [{ 'indent': '-1'}, { 'indent': '+1' }],
                 [{ 'align': [] }],
-                
+
                 ['blockquote', 'code-block'],
                 ['link', 'image', 'video'],
-                
+
                 ['clean']
             ];
 
@@ -1890,7 +1890,7 @@
                     if (radio) {
                         radio.checked = true;
                         formHasChanges = true;
-                        
+
                         // Retirer la sélection des autres cartes du même groupe
                         const groupName = radio.name;
                         const otherCards = document.querySelectorAll(`input[name="${groupName}"]`);
@@ -1903,7 +1903,7 @@
                                 }
                             }
                         });
-                        
+
                         // Appliquer le style à la carte sélectionnée
                         this.style.borderColor = 'var(--mk-primary)';
                         this.style.background = 'rgba(109, 81, 146, 0.05)';
@@ -1915,7 +1915,7 @@
         function setupFileHandlers() {
             // Gestionnaire pour le fichier principal
             setupSingleFileHandler('fichierPrincipal', 'previewPrincipal', 'contentPrincipal', 'removePrincipalBtn');
-            
+
             // Gestionnaire pour l'image de couverture
             setupSingleFileHandler('imageCouverture', 'previewImage', 'contentImage', 'removeImageBtn');
 
@@ -1928,7 +1928,7 @@
             const filePreview = document.getElementById(previewId);
             const fileContent = document.getElementById(contentId);
             const removeBtn = document.getElementById(removeBtnId);
-            
+
             if (fileInput && filePreview) {
                 fileInput.addEventListener('change', function(e) {
                     if (e.target.files[0]) {
@@ -1936,7 +1936,7 @@
                         formHasChanges = true;
                     }
                 });
-                
+
                 // Drag & Drop
                 filePreview.addEventListener('dragover', handleDragOver);
                 filePreview.addEventListener('dragleave', handleDragLeave);
@@ -1949,7 +1949,7 @@
         function setupMultipleFileHandler(inputId, listId) {
             const fileInput = document.getElementById(inputId);
             const filesList = document.getElementById(listId);
-            
+
             if (fileInput && filesList) {
                 fileInput.addEventListener('change', function(e) {
                     handleMultipleFiles(e.target.files, filesList);
@@ -1960,7 +1960,7 @@
 
         function handleMultipleFiles(files, listElement) {
             listElement.innerHTML = ''; // Vider la liste existante
-            
+
             Array.from(files).forEach((file, index) => {
                 const fileItem = createFileItem(file, index);
                 listElement.appendChild(fileItem);
@@ -1971,11 +1971,11 @@
             const fileSize = formatBytes(file.size);
             const fileType = file.type || 'Type inconnu';
             const iconClass = getFileIcon(file.type);
-            
+
             const fileItem = document.createElement('div');
             fileItem.className = 'file-item';
             fileItem.dataset.index = index;
-            
+
             fileItem.innerHTML = `
                 <div class="file-item-info">
                     <div class="file-item-icon">
@@ -1992,7 +1992,7 @@
                     </button>
                 </div>
             `;
-            
+
             return fileItem;
         }
 
@@ -2015,16 +2015,16 @@
         function handleFileDrop(event, inputElement, contentElement, previewElement, removeBtn) {
             event.preventDefault();
             event.currentTarget.classList.remove('dragover');
-            
+
             const files = event.dataTransfer.files;
             if (files.length > 0 && inputElement && contentElement) {
                 const file = files[0];
-                
+
                 // Mettre à jour l'input file
                 const dt = new DataTransfer();
                 dt.items.add(file);
                 inputElement.files = dt.files;
-                
+
                 displayFilePreview(file, contentElement, previewElement, removeBtn);
                 formHasChanges = true;
             }
@@ -2033,7 +2033,7 @@
         function displayFilePreview(file, contentElement, previewElement, removeBtn) {
             const fileSize = formatBytes(file.size);
             const fileType = file.type || 'Type inconnu';
-            
+
             let previewHTML = `
                 <div class="file-info">
                     <div class="d-flex align-items-center">
@@ -2045,7 +2045,7 @@
                     </div>
                 </div>
             `;
-            
+
             // Prévisualisation pour les images
             if (file.type && file.type.startsWith('image/')) {
                 const reader = new FileReader();
@@ -2091,16 +2091,16 @@
             const previewElement = document.getElementById('previewPrincipal');
             const contentElement = document.getElementById('contentPrincipal');
             const removeBtn = document.getElementById('removePrincipalBtn');
-            
+
             // Vider l'input file
             fileInput.value = '';
-            
+
             // Vider le contenu
             contentElement.innerHTML = '';
-            
+
             // Masquer la prévisualisation
             hideFilePreview(previewElement, removeBtn);
-            
+
             formHasChanges = true;
             showNotification('Fichier principal supprimé', 'success');
         }
@@ -2110,16 +2110,16 @@
             const previewElement = document.getElementById('previewImage');
             const contentElement = document.getElementById('contentImage');
             const removeBtn = document.getElementById('removeImageBtn');
-            
+
             // Vider l'input file
             fileInput.value = '';
-            
+
             // Vider le contenu
             contentElement.innerHTML = '';
-            
+
             // Masquer la prévisualisation
             hideFilePreview(previewElement, removeBtn);
-            
+
             formHasChanges = true;
             showNotification('Image de couverture supprimée', 'success');
         }
@@ -2141,22 +2141,22 @@
             const fileInput = document.getElementById('fichiersAnnexes');
             const filesList = document.getElementById('annexesList');
             const fileItem = filesList.querySelector(`[data-index="${index}"]`);
-            
+
             if (fileItem) {
                 fileItem.remove();
-                
+
                 // Recréer la liste des fichiers sans celui supprimé
                 const dt = new DataTransfer();
                 const files = Array.from(fileInput.files);
-                
+
                 files.forEach((file, i) => {
                     if (i !== index) {
                         dt.items.add(file);
                     }
                 });
-                
+
                 fileInput.files = dt.files;
-                
+
                 // Réafficher la liste mise à jour
                 handleMultipleFiles(fileInput.files, filesList);
                 formHasChanges = true;
@@ -2196,10 +2196,10 @@
             modalBodyTitle.textContent = config.bodyTitle;
             modalBodyText.textContent = config.bodyText;
             modalBodyIcon.className = config.icon;
-            
+
             // Mettre à jour les classes d'icône
             modalIconContainer.className = `modal-icon ${config.iconClass}`;
-            
+
             // Mettre à jour les boutons
             confirmBtn.textContent = config.confirmText;
             confirmBtn.className = `btn ${config.confirmClass}`;
@@ -2276,16 +2276,16 @@
                 // Fallback simple si MKBAAdmin n'est pas disponible
                 const alertClass = type === 'error' ? 'danger' : type;
                 const alertHtml = `
-                    <div class="alert alert-${alertClass} alert-dismissible fade show position-fixed" 
+                    <div class="alert alert-${alertClass} alert-dismissible fade show position-fixed"
                          style="top: 20px; right: 20px; z-index: 9999; min-width: 300px;" role="alert">
                         <i class="fas fa-${type === 'success' ? 'check-circle' : (type === 'error' ? 'exclamation-triangle' : 'info-circle')} me-2"></i>
                         ${message}
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 `;
-                
+
                 document.body.insertAdjacentHTML('beforeend', alertHtml);
-                
+
                 // Auto-supprimer après 3 secondes
                 setTimeout(() => {
                     const alert = document.querySelector('.alert:last-of-type');
@@ -2318,7 +2318,7 @@
             const tagsInput = document.getElementById('tagsInput');
             const tagInput = tagsInput.querySelector('.tag-input');
             const hiddenInput = document.getElementById('tagsHidden');
-            
+
             tagInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     e.preventDefault();
@@ -2330,7 +2330,7 @@
                     }
                 }
             });
-            
+
             tagInput.addEventListener('keydown', function(e) {
                 if (e.key === 'Backspace' && this.value === '' && tagsArray.length > 0) {
                     removeTag(tagsArray[tagsArray.length - 1]);
@@ -2357,11 +2357,11 @@
         function updateTagsDisplay() {
             const tagsInput = document.getElementById('tagsInput');
             const tagInput = tagsInput.querySelector('.tag-input');
-            
+
             // Supprimer les anciens tags
             const existingTags = tagsInput.querySelectorAll('.tag-item');
             existingTags.forEach(tag => tag.remove());
-            
+
             // Ajouter les nouveaux tags
             tagsArray.forEach(tagValue => {
                 const tagElement = document.createElement('div');
@@ -2381,7 +2381,7 @@
         function setupColorPicker() {
             const colorInput = document.querySelector('input[name="couleur"]');
             const colorPreview = document.getElementById('colorPreview');
-            
+
             if (colorInput && colorPreview) {
                 colorInput.addEventListener('input', function() {
                     colorPreview.style.background = this.value;
@@ -2460,12 +2460,12 @@
             // Écouter tous les changements de formulaire
             const form = document.getElementById('mkbaCompleteForm');
             const inputs = form.querySelectorAll('input, textarea, select');
-            
+
             inputs.forEach(input => {
                 input.addEventListener('change', () => {
                     formHasChanges = true;
                 });
-                
+
                 if (input.type === 'text' || input.type === 'email' || input.type === 'url' || input.tagName === 'TEXTAREA') {
                     input.addEventListener('input', () => {
                         formHasChanges = true;
@@ -2486,7 +2486,7 @@
         function togglePassword() {
             const passwordInput = document.getElementById('motDePasse');
             const toggleIcon = document.getElementById('passwordToggleIcon');
-            
+
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 toggleIcon.className = 'bi-eye-slash';
@@ -2501,7 +2501,7 @@
             if (quillEditor) {
                 document.getElementById('contenuWysiwyg').value = quillEditor.root.innerHTML;
             }
-            
+
             // Utiliser le modal générique pour confirmer
             showGenericModal({
                 title: 'Sauvegarder le brouillon',
@@ -2520,7 +2520,7 @@
 
         function setupFormValidation() {
             const form = document.getElementById('mkbaCompleteForm');
-            
+
             form.addEventListener('submit', function(event) {
                 let isValid = true;
                 const errors = [];
@@ -2582,14 +2582,14 @@
 
                 if (!isValid) {
                     event.preventDefault();
-                    
+
                     // Scroll vers le premier champ en erreur
                     const firstError = form.querySelector('.is-invalid');
                     if (firstError) {
                         firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         firstError.focus();
                     }
-                    
+
                     // Afficher modal d'erreur
                     showGenericModal({
                         title: 'Erreurs de validation',
@@ -2611,11 +2611,11 @@
         function showFieldError(field, message) {
             clearFieldError(field);
             field.classList.add('is-invalid');
-            
+
             const errorDiv = document.createElement('div');
             errorDiv.className = 'error-message';
             errorDiv.textContent = message;
-            
+
             field.parentNode.appendChild(errorDiv);
         }
 
@@ -2636,13 +2636,13 @@
         function showFieldSuccess(field, message) {
             clearFieldError(field);
             field.classList.add('is-valid');
-            
+
             const successDiv = document.createElement('div');
             successDiv.className = 'success-message';
             successDiv.textContent = message;
-            
+
             field.parentNode.appendChild(successDiv);
-            
+
             // Supprimer après 3 secondes
             setTimeout(() => {
                 successDiv.remove();
@@ -2685,7 +2685,7 @@
         });
 
         // ========== FONCTIONS SPÉCIFIQUES POUR LE MODAL ==========
-        
+
         // Exemple d'utilisation pour différents types de confirmation
         function showDeleteConfirmation(itemType, itemName, callback) {
             showGenericModal({
@@ -2740,7 +2740,7 @@
         }
 
         // ========== EXEMPLES D'UTILISATION DU MODAL ==========
-        
+
         // Exemple : Confirmation avant suppression d'un enregistrement
         function deleteDocument(documentId) {
             showDeleteConfirmation('document', `Document #${documentId}`, () => {
@@ -2773,3 +2773,41 @@
     </script>
 
 {% endblock %}
+{# templates/admin/document/new.html.twig #}
+{# templates/admin/document/new_simple.html.twig #}
+
+{#{% extends '@form/form_template.html.twig' %}#}
+
+{#{% set form_title = 'Créer un nouveau document' %}#}
+{#{% set form_description = 'Ajoutez un nouveau document à votre bibliothèque' %}#}
+{#{% set form_icon = 'bi-file-earmark-plus' %}#}
+{#{% set back_url = path('admin_document_index') %}#}
+{#{% set submit_label = 'Créer le document' %}#}
+{#{% set has_file_upload = true %}#}
+
+{# Configuration simple sans sections complexes #}
+{#{% set form_sections = [#}
+{#    #}{#}#}
+{#        'title': 'Informations de base',#}
+{#        'icon': 'bi-info-circle',#}
+{#        'fields': [#}
+{#        {'name': 'nom', 'class': 'col-md-12'},#}
+{#        {'name': 'description', 'class': 'col-md-12'},#}
+{#    ]#}
+{#    },#}
+{#    #}{#}#}
+{#        'title': 'Fichier',#}
+{#        'icon': 'bi-cloud-upload',#}
+{#        'fields': [#}
+{#        {'name': 'uploadedFile', 'class': 'col-md-12'},#}
+{#    ]#}
+{#    },#}
+{#    #}{#}#}
+{#        'title': 'Paramètres',#}
+{#        'icon': 'bi-gear',#}
+{#        'fields': [#}
+{#        {'name': 'displayOrder', 'class': 'col-md-6'},#}
+{#        {'name': 'isActive', 'class': 'col-md-6'},#}
+{#    ]#}
+{#    }#}
+{#] %}#}

@@ -1,0 +1,987 @@
+{# templates/admin/components/form/base_form_layout.html.twig #}
+
+{% extends 'admin/base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --form-primary: #2c3e50;
+            --form-secondary: #3498db;
+            --form-success: #27ae60;
+            --form-warning: #f39c12;
+            --form-danger: #e74c3c;
+            --form-light: #f8f9fa;
+            --form-border: #e9ecef;
+            --form-text: #2c3e50;
+            --form-text-muted: #6c757d;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid var(--form-border);
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--form-primary), #34495e);
+            color: white;
+            padding: 24px 30px;
+            border-bottom: 1px solid var(--form-border);
+        }
+
+        .form-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .form-title-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-title {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 6px 0 0 0;
+            font-size: 0.95rem;
+        }
+
+        .form-actions-header {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        /* Navigation des langues */
+        .language-tabs {
+            background: var(--form-light);
+            border-bottom: 1px solid var(--form-border);
+            padding: 0 30px;
+        }
+
+        .language-nav {
+            display: flex;
+            gap: 4px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .language-nav-item {
+            margin: 0;
+        }
+
+        .language-nav-link {
+            display: block;
+            padding: 12px 20px;
+            color: var(--form-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .language-nav-link:hover {
+            color: var(--form-primary);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .language-nav-link.active {
+            color: var(--form-secondary);
+            border-bottom-color: var(--form-secondary);
+            background: white;
+        }
+
+        .language-nav-link.has-errors::after {
+            content: '!';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 16px;
+            height: 16px;
+            background: var(--form-danger);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sections du formulaire */
+        .form-section {
+            margin-bottom: 32px;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--form-border);
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--form-light);
+        }
+
+        .form-section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--form-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-section-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .form-section-description {
+            color: var(--form-text-muted);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* Grille responsive */
+        .form-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .form-grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .form-grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Champs de formulaire améliorés */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--form-text);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .form-label.required::after {
+            content: '*';
+            color: var(--form-danger);
+            margin-left: 4px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            border: 2px solid var(--form-border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--form-secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--form-danger);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .form-control.is-valid {
+            border-color: var(--form-success);
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+
+        /* Messages d'erreur */
+        .invalid-feedback {
+            display: block;
+            color: var(--form-danger);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .valid-feedback {
+            display: block;
+            color: var(--form-success);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Champs de traduction */
+        .translation-field {
+            position: relative;
+        }
+
+        .translation-indicator {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--form-light);
+            border: 1px solid var(--form-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: var(--form-text-muted);
+        }
+
+        .translation-field.active .translation-indicator {
+            background: var(--form-secondary);
+            color: white;
+            border-color: var(--form-secondary);
+        }
+
+        /* Boutons */
+        .form-actions {
+            background: var(--form-light);
+            padding: 24px 30px;
+            border-top: 1px solid var(--form-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .form-actions-primary {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-actions-secondary {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-form {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-form-primary {
+            background: var(--form-secondary);
+            color: white;
+            border-color: var(--form-secondary);
+        }
+
+        .btn-form-primary:hover {
+            background: #2980b9;
+            border-color: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-form-secondary {
+            background: white;
+            color: var(--form-text);
+            border-color: var(--form-border);
+        }
+
+        .btn-form-secondary:hover {
+            background: var(--form-light);
+            border-color: var(--form-text-muted);
+            transform: translateY(-1px);
+        }
+
+        .btn-form-danger {
+            background: var(--form-danger);
+            color: white;
+            border-color: var(--form-danger);
+        }
+
+        .btn-form-danger:hover {
+            background: #c0392b;
+            border-color: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Éditeur riche */
+        .editor-container {
+            border: 2px solid var(--form-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .editor-toolbar {
+            background: var(--form-light);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--form-border);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .editor-content {
+            min-height: 200px;
+            padding: 16px;
+        }
+
+        /* Upload de fichiers */
+        .file-upload-container {
+            border: 2px dashed var(--form-border);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: var(--form-light);
+        }
+
+        .file-upload-container:hover {
+            border-color: var(--form-secondary);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .file-upload-container.dragover {
+            border-color: var(--form-secondary);
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        /* Prévisualisation des médias */
+        .media-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--form-border);
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .media-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--form-danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-actions-header {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .form-body {
+                padding: 20px;
+            }
+
+            .language-tabs {
+                padding: 0 20px;
+            }
+
+            .language-nav {
+                flex-wrap: wrap;
+            }
+
+            .form-section {
+                padding: 16px;
+            }
+
+            .form-grid-2,
+            .form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-actions-primary,
+            .form-actions-secondary {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* États de chargement */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    {% block form_stylesheets %}{% endblock %}
+{% endblock %}
+
+{% block body %}
+    {% block form_container %}
+        <div class="form-container">
+            {% block form_header %}
+                <div class="form-header">
+                    <div class="form-header-content">
+                        <div class="form-title-section">
+                            <h1 class="form-title">
+                                {% block form_icon %}<i class="fas fa-edit"></i>{% endblock %}
+                                {% block form_title %}Formulaire{% endblock %}
+                            </h1>
+                            {% block form_subtitle %}
+                                <p class="form-subtitle">
+                                    {% block form_description %}Remplissez les informations ci-dessous{% endblock %}
+                                </p>
+                            {% endblock %}
+                        </div>
+
+                        <div class="form-actions-header">
+                            {% block form_header_actions %}
+                                <a href="{{ back_button_path|default('#') }}" class="btn-form btn-form-secondary">
+                                    <i class="fas fa-arrow-left"></i>
+                                    {{ 'form.back'|trans({}, 'admin') }}
+                                </a>
+                            {% endblock %}
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+
+            {% block form_language_navigation %}
+                {% if locales|default([]) is not empty and locales|length > 1 %}
+                    <div class="language-tabs">
+                        <ul class="language-nav">
+                            {% for locale in locales %}
+                                <li class="language-nav-item">
+                                    <a href="#"
+                                       class="language-nav-link {% if loop.first %}active{% endif %}"
+                                       data-locale="{{ locale.code }}"
+                                       data-bs-toggle="tab"
+                                       role="tab">
+                                        <i class="fas fa-globe"></i>
+                                        {{ locale.name|default(locale.code|upper) }}
+                                        {% if form_errors is defined and form_errors[locale.code] is defined %}
+                                            <span class="has-errors"></span>
+                                        {% endif %}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+            {% block form_content %}
+                <div class="form-body">
+                    {{ form_start(form, {'attr': {'class': 'form-main', 'novalidate': 'novalidate'}}) }}
+
+                    {% block form_sections %}
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-info-circle"></i>
+                                    {{ 'form.section.basic'|trans({}, 'admin') }}
+                                </h3>
+                            </div>
+                            <div class="form-grid form-grid-2">
+                                {% block form_basic_fields %}
+                                    {# Sera surchargé par les enfants #}
+                                {% endblock %}
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    {% block form_translation_sections %}
+                        {% if locales|default([]) is not empty %}
+                            <div class="translation-sections">
+                                {% for locale in locales %}
+                                    <div class="translation-section {% if not loop.first %}d-none{% endif %}"
+                                         id="translation-{{ locale.code }}">
+                                        <div class="form-section">
+                                            <div class="form-section-header">
+                                                <h3 class="form-section-title">
+                                                    <i class="fas fa-language"></i>
+                                                    {{ 'form.section.translation'|trans({}, 'admin') }} - {{ locale.name|default(locale.code|upper) }}
+                                                </h3>
+                                                <div class="form-section-actions">
+                                                    <span class="badge bg-primary">{{ locale.code|upper }}</span>
+                                                </div>
+                                            </div>
+                                            <div class="form-grid form-grid-2">
+                                                {% block form_translation_fields %}
+                                                    {# Sera surchargé par les enfants #}
+                                                {% endblock %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endblock %}
+
+                    {% block form_advanced_sections %}
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <h3 class="form-section-title">
+                                    <i class="fas fa-cogs"></i>
+                                    {{ 'form.section.advanced'|trans({}, 'admin') }}
+                                </h3>
+                            </div>
+                            <div class="form-grid form-grid-2">
+                                {% block form_advanced_fields %}
+                                    {# Sera surchargé par les enfants #}
+                                {% endblock %}
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    {{ form_end(form) }}
+                </div>
+            {% endblock %}
+
+            {% block form_footer %}
+                <div class="form-actions">
+                    <div class="form-actions-primary">
+                        {% block form_primary_actions %}
+                            <button type="submit" form="form-main" class="btn-form btn-form-primary">
+                                <i class="fas fa-save"></i>
+                                {{ 'form.save'|trans({}, 'admin') }}
+                            </button>
+                            <button type="submit" form="form-main" name="save_and_new" value="1" class="btn-form btn-form-secondary">
+                                <i class="fas fa-plus-circle"></i>
+                                {{ 'form.save_and_new'|trans({}, 'admin') }}
+                            </button>
+                        {% endblock %}
+                    </div>
+
+                    <div class="form-actions-secondary">
+                        {% block form_secondary_actions %}
+                            <a href="{{ cancel_path|default('#') }}" class="btn-form btn-form-secondary">
+                                <i class="fas fa-times"></i>
+                                {{ 'form.cancel'|trans({}, 'admin') }}
+                            </a>
+
+                            {% if delete_button is defined and delete_button %}
+                                <button type="button" class="btn-form btn-form-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="fas fa-trash"></i>
+                                    {{ 'form.delete'|trans({}, 'admin') }}
+                                </button>
+                            {% endif %}
+                        {% endblock %}
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+    {% endblock %}
+
+    {% block form_modals %}
+        {% if delete_button is defined and delete_button %}
+            {% include 'admin/components/modal/delete_modal_component.html.twig' with {
+                'entity_name': entity_name|default('item'),
+                'entity_id': entity_id|default(null)
+            } %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        /**
+         * Gestion des traductions et du formulaire
+         */
+        class FormManager {
+            constructor() {
+                this.currentLocale = null;
+                this.locales = [];
+                this.init();
+            }
+
+            init() {
+                this.setupLanguageTabs();
+                this.setupFormValidation();
+                this.setupRichEditors();
+                this.setupFileUploads();
+                this.setupAutoSave();
+            }
+
+            /**
+             * Navigation par onglets de langue
+             */
+            setupLanguageTabs() {
+                const languageLinks = document.querySelectorAll('.language-nav-link');
+
+                languageLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+
+                        // Désactiver tous les onglets
+                        languageLinks.forEach(l => l.classList.remove('active'));
+                        document.querySelectorAll('.translation-section').forEach(s => s.classList.add('d-none'));
+
+                        // Activer l'onglet courant
+                        link.classList.add('active');
+                        const locale = link.dataset.locale;
+                        document.getElementById(`translation-${locale}`).classList.remove('d-none');
+
+                        this.currentLocale = locale;
+                        this.updateFormState();
+                    });
+                });
+
+                // Activer la première langue par défaut
+                if (languageLinks.length > 0) {
+                    this.currentLocale = languageLinks[0].dataset.locale;
+                }
+            }
+
+            /**
+             * Validation du formulaire
+             */
+            setupFormValidation() {
+                const form = document.querySelector('.form-main');
+
+                if (form) {
+                    form.addEventListener('submit', (e) => {
+                        if (!this.validateForm()) {
+                            e.preventDefault();
+                            this.showFormErrors();
+                        }
+                    });
+                }
+
+                // Validation en temps réel
+                const inputs = form.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => this.validateField(input));
+                    input.addEventListener('input', () => this.clearFieldError(input));
+                });
+            }
+
+            validateForm() {
+                let isValid = true;
+                const form = document.querySelector('.form-main');
+                const requiredFields = form.querySelectorAll('[required]');
+
+                requiredFields.forEach(field => {
+                    if (!this.validateField(field)) {
+                        isValid = false;
+                    }
+                });
+
+                return isValid;
+            }
+
+            validateField(field) {
+                const value = field.value.trim();
+                let isValid = true;
+
+                // Réinitialiser les états
+                field.classList.remove('is-invalid', 'is-valid');
+
+                let feedback = field.parentNode.querySelector('.invalid-feedback') ||
+                    field.parentNode.querySelector('.valid-feedback');
+                if (feedback) feedback.remove();
+
+                // Validation required
+                if (field.hasAttribute('required') && !value) {
+                    isValid = false;
+                    this.showFieldError(field, '{{ "form.validation.required"|trans({}, "admin") }}');
+                }
+
+                // Validation email
+                if (field.type === 'email' && value && !this.isValidEmail(value)) {
+                    isValid = false;
+                    this.showFieldError(field, '{{ "form.validation.email"|trans({}, "admin") }}');
+                }
+
+                // Validation URL
+                if (field.type === 'url' && value && !this.isValidUrl(value)) {
+                    isValid = false;
+                    this.showFieldError(field, '{{ "form.validation.url"|trans({}, "admin") }}');
+                }
+
+                if (isValid && value) {
+                    field.classList.add('is-valid');
+                }
+
+                return isValid;
+            }
+
+            showFieldError(field, message) {
+                field.classList.add('is-invalid');
+
+                const feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                feedback.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+
+                field.parentNode.appendChild(feedback);
+            }
+
+            clearFieldError(field) {
+                field.classList.remove('is-invalid');
+                const feedback = field.parentNode.querySelector('.invalid-feedback');
+                if (feedback) feedback.remove();
+            }
+
+            showFormErrors() {
+                const firstError = document.querySelector('.is-invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+
+                // Notification toast
+                this.showToast('{{ "form.validation.errors_found"|trans({}, "admin") }}', 'error');
+            }
+
+            /**
+             * Éditeurs riches (ex: TinyMCE, CKEditor)
+             */
+            setupRichEditors() {
+                // Configuration pour les éditeurs WYSIWYG
+                const editors = document.querySelectorAll('[data-editor]');
+
+                editors.forEach(editor => {
+                    // Intégration avec TinyMCE ou autre éditeur
+                    this.initRichEditor(editor);
+                });
+            }
+
+            initRichEditor(element) {
+                // À adapter selon l'éditeur utilisé
+                console.log('Initialisation éditeur riche:', element);
+            }
+
+            /**
+             * Upload de fichiers avec drag & drop
+             */
+            setupFileUploads() {
+                const uploadContainers = document.querySelectorAll('.file-upload-container');
+
+                uploadContainers.forEach(container => {
+                    const input = container.querySelector('input[type="file"]');
+
+                    if (input) {
+                        container.addEventListener('click', () => input.click());
+
+                        container.addEventListener('dragover', (e) => {
+                            e.preventDefault();
+                            container.classList.add('dragover');
+                        });
+
+                        container.addEventListener('dragleave', () => {
+                            container.classList.remove('dragover');
+                        });
+
+                        container.addEventListener('drop', (e) => {
+                            e.preventDefault();
+                            container.classList.remove('dragover');
+                            input.files = e.dataTransfer.files;
+                            this.handleFileSelection(input);
+                        });
+
+                        input.addEventListener('change', () => this.handleFileSelection(input));
+                    }
+                });
+            }
+
+            handleFileSelection(input) {
+                const container = input.closest('.file-upload-container');
+                const preview = container.querySelector('.file-preview');
+
+                if (preview && input.files.length > 0) {
+                    preview.innerHTML = '';
+
+                    Array.from(input.files).forEach(file => {
+                        if (file.type.startsWith('image/')) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.style.maxWidth = '200px';
+                                img.style.maxHeight = '150px';
+                                preview.appendChild(img);
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            const div = document.createElement('div');
+                            div.textContent = file.name;
+                            div.className = 'file-name';
+                            preview.appendChild(div);
+                        }
+                    });
+                }
+            }
+
+            /**
+             * Sauvegarde automatique
+             */
+            setupAutoSave() {
+                let saveTimeout;
+                const form = document.querySelector('.form-main');
+
+                if (form && {{ auto_save|default(false) ? 'true' : 'false' }}) {
+                    form.addEventListener('input', () => {
+                        clearTimeout(saveTimeout);
+                        saveTimeout = setTimeout(() => {
+                            this.autoSave();
+                        }, 2000);
+                    });
+                }
+            }
+
+            autoSave() {
+                console.log('Sauvegarde automatique...');
+                // Implémentation de la sauvegarde automatique
+            }
+
+            /**
+             * Utilitaires
+             */
+            isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            isValidUrl(url) {
+                try {
+                    new URL(url);
+                    return true;
+                } catch {
+                    return false;
+                }
+            }
+
+            showToast(message, type = 'info') {
+                // Implémentation d'un toast système
+                console.log(`[${type.toUpperCase()}] ${message}`);
+            }
+
+            updateFormState() {
+                // Mettre à jour l'état du formulaire selon la locale
+                console.log('Locale changée:', this.currentLocale);
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            window.formManager = new FormManager();
+
+            // Hook pour personnalisation
+            if (typeof initCustomForm === 'function') {
+                initCustomForm(window.formManager);
+            }
+        });
+    </script>
+
+    {% block form_javascript %}{% endblock %}
+{% endblock %}

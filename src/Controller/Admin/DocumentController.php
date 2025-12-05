@@ -165,6 +165,12 @@ class DocumentController extends AbstractController
         return $this->render('admin/document/new.html.twig', [
             'document' => $document,
             'form' => $form,
+            'form_title' => 'Ajout d\'un document',
+            'form_description' => 'Modifiez les informations du document',
+            'form_icon' => 'bi-pencil',
+            'back_url' => $this->generateUrl('admin_document_index'),
+            'back_label' => 'Retour à la liste',
+            'submit_label' => 'Modifier le document',
         ]);
     }
 

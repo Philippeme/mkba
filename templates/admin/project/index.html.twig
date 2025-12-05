@@ -13,9 +13,10 @@
     <p class="mkba-header-subtitle">Gérez et suivez l'ensemble des projets de l'organisation</p>
 {% endblock %}
 
-
+{# === FILTRES RAPIDES === #}
 {% block quick_filters %}
-    <label for="statusFilter"></label><select id="statusFilter" class="mkba-filter-select">
+    <label for="statusFilter"></label>
+    <select id="statusFilter" class="mkba-filter-select">
         <option value="">Tous les statuts</option>
         <option value="planning">Planification</option>
         <option value="in_progress">En cours</option>
@@ -31,7 +32,9 @@
         <option value="critical">Critique</option>
     </select>
 {% endblock %}
+{# === FILTRES RAPIDES === #}
 
+{# === EN-TÊTES DE COLONNES === #}
 {% block table_headers %}
     <th width="40">
         <label for="selectAll"></label><input type="checkbox" class="form-check-input mkba-select-all" id="selectAll">
@@ -45,6 +48,9 @@
     <th class="sortable" data-column="start_date">Date début</th>
     <th class="sortable" data-column="created_at">Créé le</th>
 {% endblock %}
+{# === EN-TÊTES DE COLONNES === #}
+
+{% block table_headers_count %}8{% endblock %}
 
 {% block table_rows %}
     {% for project in projects %}
@@ -119,15 +125,13 @@
                     <i class="fas fa-folder-open"></i>
                     <h4>Aucun projet trouvé</h4>
                     <p>Commencez par créer votre premier projet</p>
-                    <a href="{{ path('admin_project_new') }}" class="mkba-add-button" style="margin-top: 16px; display: inline-flex;">
-                        <i class="fas fa-plus"></i>
-                        Créer un projet
-                    </a>
                 </div>
             </td>
         </tr>
     {% endfor %}
 {% endblock %}
+
+{# === CONFIGURATION JAVASCRIPT === #}
 
 {% block list_urls %}
     {
@@ -138,63 +142,163 @@
     }
 {% endblock %}
 
+{# === FILTRES AVANCÉS === #}
+{# === FILTRES AVANCÉS === #}
+{% block filter_fields %}
+    <div class="col-12">
+        <div class="filter-section">
+            <div class="filter-section-header">
+                <i class="fas fa-search me-2"></i>
+                <span>Recherche</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-group">
+                    <label for="filterName" class="filter-label">Nom du projet</label>
+                    <input type="text" id="filterName" class="form-control filter-field"
+                           placeholder="Rechercher par nom...">
+                </div>
+                <div class="filter-group">
+                    <label for="filterCode" class="filter-label">Code</label>
+                    <input type="text" id="filterCode" class="form-control filter-field"
+                           placeholder="Ex: PROJ-2024...">
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-section-header">
+                <i class="fas fa-tags me-2"></i>
+                <span>Statut & Priorité</span>
+            </div>
+            <div class="filter-section-content">
+                <div class="filter-group">
+                    <label for="filterStatus" class="filter-label">Statut</label>
+                    <select id="filterStatus" class="form-control filter-field">
+                        <option value="">Tous les statuts</option>
+                        <option value="planning">Planification</option>
+                        <option value="in_progress">En cours</option>
+                        <option value="completed">Terminé</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterPriority" class="filter-label">Priorité</label>
+                    <select id="filterPriority" class="form-control filter-field">
+                        <option value="">Toutes les priorités</option>
+                        <option value="low">Basse</option>
+                        <option value="medium">Moyenne</option>
+                        <option value="high">Haute</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
 {% block entity_name %}projet{% endblock %}
 
 {% block list_columns %}['code', 'name', 'category', 'priority', 'status', 'responsible', 'start_date', 'created_at']{% endblock %}
+{% block date_columns %}
+    ['start_date', 'created_at']
+{% endblock %}
 
+{% block searchable_columns %}
+    ['code', 'name', 'category', 'responsible']
+{% endblock %}
+{# === JAVASCRIPT PERSONNALISÉ === #}
 {% block list_javascript %}
     <script>
-    // JavaScript spécifique aux projets
+        /**
+         * Initialisation personnalisée de la DataTable
+         */
+        function initCustomDataTable(dt) {
+            // === FILTRES RAPIDES ===
+            const statusFilter = document.getElementById('statusFilter');
+            const priorityFilter = document.getElementById('priorityFilter');
 
-    function applyBasicFilters() {
-    const statusFilter = document.getElementById('statusFilter').value;
-    const priorityFilter = document.getElementById('priorityFilter').value;
+            if (statusFilter) {
+                statusFilter.addEventListener('change', function(e) {
+                    dt.activeFilters.advanced.status = e.target.value;
+                    console.log('Filtre statut rapide:', e.target.value);
+                    dt.applyAllFilters();
+                });
+            }
 
-    filteredData = originalData.filter(item => {
-    let visible = true;
+            if (priorityFilter) {
+                priorityFilter.addEventListener('change', function(e) {
+                    dt.activeFilters.advanced.priority = e.target.value;
+                    dt.applyAllFilters();
+                });
+            }
 
-    // Filtre par statut
-    if (statusFilter && item.status !== statusFilter) {
-    visible = false;
-    }
+            // === SURCHARGE DES FILTRES AVANCÉS ===
+            dt.applyAdvancedFilters = function(data) {
+                const filters = this.activeFilters.advanced;
+                let filteredData = data;
 
-    // Filtre par priorité
-    if (priorityFilter && item.priority !== priorityFilter) {
-    visible = false;
-    }
+                // Filtre par nom
+                if (filters.name && filters.name.trim() !== '') {
+                    const searchTerm = filters.name.toLowerCase().trim();
+                    filteredData = filteredData.filter(item =>
+                        item.name && item.name.toLowerCase().includes(searchTerm)
+                    );
+                }
 
-    return visible;
-    });
+                // Filtre par code
+                if (filters.code && filters.code.trim() !== '') {
+                    const searchTerm = filters.code.toLowerCase().trim();
+                    filteredData = filteredData.filter(item =>
+                        item.code && item.code.toLowerCase().includes(searchTerm)
+                    );
+                }
 
-    currentPage = 1;
-    updateTable();
-    updatePagination();
-    updateStats();
-    }
+                // Filtre par statut
+                if (filters.status) {
+                    filteredData = filteredData.filter(item => item.status === filters.status);
+                }
 
-    // Animation au changement de valeur
-    document.querySelectorAll('.mkba-filter-select').forEach(select => {
-        select.addEventListener('change', function() {
-            // Ajouter une classe temporaire pour l'animation
-            this.classList.add('valid');
+                // Filtre par priorité
+                if (filters.priority) {
+                    filteredData = filteredData.filter(item => item.priority === filters.priority);
+                }
 
-            // Retirer la classe après l'animation
+                console.log(`Filtres appliqués: ${data.length} -> ${filteredData.length} éléments`);
+                return filteredData;
+            };
+
+            // === GESTION DE L'ACCESSIBILITÉ DU MODAL ===
+            const advancedFiltersModal = document.getElementById('advancedFiltersModal');
+            if (advancedFiltersModal) {
+                advancedFiltersModal.addEventListener('show.bs.modal', function () {
+                    this.removeAttribute('aria-hidden');
+                    this.setAttribute('aria-hidden', 'false');
+                });
+
+                advancedFiltersModal.addEventListener('hide.bs.modal', function () {
+                    this.setAttribute('aria-hidden', 'true');
+                });
+            }
+
+            // === ACTIONS PERSONNALISÉES ===
+            window.exportProjectsToExcel = function() {
+                console.log('Export des projets vers Excel...');
+                // Logique d'export personnalisée
+            };
+        }
+
+        /**
+         * Actions supplémentaires après initialisation
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ajouter des tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Debug: Vérifier que les filtres sont bien initialisés
             setTimeout(() => {
-                this.classList.remove('valid');
+                console.log('DataTable initialisée:', dataTable);
+                console.log('Filtres avancés disponibles:', document.querySelectorAll('.filter-field'));
             }, 1000);
         });
-
-        // Feedback visuel au focus
-        select.addEventListener('focus', function() {
-            this.style.transform = 'translateY(-2px)';
-            this.style.boxShadow = '0 6px 12px rgba(52, 152, 219, 0.2)';
-        });
-
-        select.addEventListener('blur', function() {
-            this.style.transform = 'translateY(0)';
-            this.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.05)';
-        });
-    });
-
-        </script>
+    </script>
 {% endblock %}
