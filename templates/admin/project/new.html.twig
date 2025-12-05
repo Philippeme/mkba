@@ -1,0 +1,74 @@
+{% extends '@form/base_form_layout.html.twig' %}
+
+{% block form_title %}
+    {{ (entity is defined ? 'form.action.edit' : 'form.action.create')|trans({}, 'admin') }} Projet
+{% endblock %}
+
+{% block form_description %}
+    {{ (entity is defined ? 'Modifiez les informations du projet' : 'Créez un nouveau projet') }}
+{% endblock %}
+
+{% block form_basic_fields %}
+    <div class="form-group">
+        {{ form_label(form.code, 'Code', {'label_attr': {'class': 'form-label required'}}) }}
+        {{ form_widget(form.code, {'attr': {'class': 'form-control', 'placeholder': 'PROJ-2024...'}}) }}
+        {{ form_errors(form.code) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.category, 'Catégorie', {'label_attr': {'class': 'form-label required'}}) }}
+        {{ form_widget(form.category, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.category) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.priority, 'Priorité', {'label_attr': {'class': 'form-label required'}}) }}
+        {{ form_widget(form.priority, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.priority) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.status, 'Statut', {'label_attr': {'class': 'form-label required'}}) }}
+        {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.status) }}
+    </div>
+{% endblock %}
+
+{% block form_translation_fields %}
+    <div class="form-group translation-field">
+        {{ form_label(form.translations[locale.code].name, 'Nom', {'label_attr': {'class': 'form-label required'}}) }}
+        {{ form_widget(form.translations[locale.code].name, {'attr': {'class': 'form-control', 'placeholder': 'Nom du projet...'}}) }}
+        {{ form_errors(form.translations[locale.code].name) }}
+        <span class="translation-indicator">{{ locale.code|upper }}</span>
+    </div>
+
+    <div class="form-group translation-field">
+        {{ form_label(form.translations[locale.code].description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.translations[locale.code].description, {'attr': {'class': 'form-control', 'rows': 4, 'placeholder': 'Description du projet...'}}) }}
+        {{ form_errors(form.translations[locale.code].description) }}
+        <span class="translation-indicator">{{ locale.code|upper }}</span>
+    </div>
+{% endblock %}
+
+{% block form_advanced_fields %}
+    <div class="form-group">
+        {{ form_label(form.startDate, 'Date de début', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.startDate, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.startDate) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.endDate, 'Date de fin', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.endDate, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.endDate) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(form.budget, 'Budget', {'label_attr': {'class': 'form-label'}}) }}
+        <div class="input-group">
+            {{ form_widget(form.budget, {'attr': {'class': 'form-control', 'placeholder': '0.00'}}) }}
+            <span class="input-group-text">€</span>
+        </div>
+        {{ form_errors(form.budget) }}
+    </div>
+{% endblock %}

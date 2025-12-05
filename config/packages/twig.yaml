@@ -1,0 +1,12 @@
+twig:
+    file_name_pattern: '*.twig'
+    paths:
+        # Définir un alias pour accéder facilement aux templates de formulaire
+        'templates/admin/form': 'form'
+    form_themes:
+        - 'bootstrap_5_layout.html.twig'
+        - '@form/base_form_layout.html.twig'
+
+when@test:
+    twig:
+        strict_variables: true
